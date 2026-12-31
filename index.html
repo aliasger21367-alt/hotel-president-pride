@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hotel President Pride — Book Rooms &amp; Order Food</title>
+    <meta
+      name="description"
+      content="Book luxury tourist rooms online with zero advance payment (₹0 online — pay at hotel), instant WhatsApp &amp; SMS hotel alerts, and delicious in-room food ordering."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <!-- Announcement Bar -->
+    <div id="announcementBar" class="announcement-bar"></div>
+
+    <!-- Sticky Navbar -->
+    <header id="navbar" class="navbar">
+      <div class="container nav-inner">
+        <a href="#top" class="brand" aria-label="Hotel Home">
+          <div id="brandMark" class="brand-mark">H</div>
+          <div>
+            <div id="brandName" class="brand-name">Hotel President Pride</div>
+            <div id="brandSubtitle" class="brand-sub">Hotel &amp; Suites</div>
+          </div>
+        </a>
+
+        <nav id="navLinks" class="nav-links" aria-label="Main navigation">
+          <a href="#rooms">Rooms &amp; Suites</a>
+          <a href="#dining">In-Room Food</a>
+          <a href="#amenities">Amenities</a>
+          <a href="#about">About</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button
+            id="openCartBtn"
+            type="button"
+            class="btn btn-outline btn-icon"
+            title="Food Order Cart"
+            aria-label="Open food order cart"
+          >
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+            <span id="navCartBadge" class="cart-badge hidden">0</span>
+          </button>
+
+          <a href="#rooms" class="btn btn-accent btn-sm">Book Room</a>
+
+          <button id="mobileToggle" type="button" class="mobile-toggle" aria-label="Toggle Menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero Section -->
+      <section class="hero">
+        <img id="heroImg" src="images/hero-resort.jpg" alt="Hotel infinity pool at sunset" class="hero-bg" />
+        <div class="hero-overlay"></div>
+        <div class="container">
+          <div class="hero-content">
+            <div class="hero-badges">
+              <span id="heroStarBadge" class="hero-badge gold">4.9 ★ Tourist Choice Resort</span>
+              <span id="heroEyebrow" class="hero-badge">Welcome to Your Holiday Sanctuary</span>
+            </div>
+            <h1>
+              <span id="heroTitle">Welcome to</span>
+              <span id="heroHighlight" class="highlight">Pride</span>
+            </h1>
+            <p id="heroDescription" class="hero-desc"></p>
+            <div class="hero-ctas">
+              <a id="heroPrimaryCta" href="#rooms" class="btn btn-accent btn-lg">Explore Rooms</a>
+              <a href="#dining" class="btn btn-outline-light btn-lg">Order Room Food</a>
+              <a id="heroCallLink" href="tel:+919552684071" class="btn btn-outline-light btn-lg">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.37 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.33 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <span id="heroPhoneText">9552684071</span>
+              </a>
+            </div>
+            <div class="hero-trust">
+              <span>✓ ₹0 Online Payment — Pay at Hotel</span>
+              <span>✓ Instant Hotel Confirmation Alert</span>
+              <span>✓ Hot In-Room Dining</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Floating Date Picker / Availability Bar -->
+      <div class="container search-bar-wrap">
+        <form id="staySearchForm" class="search-bar" autocomplete="off">
+          <div class="field-group">
+            <label class="field-label" for="searchCheckIn">Check-in Date</label>
+            <input id="searchCheckIn" type="date" class="input" required />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="searchCheckInTime">Check-in Timing</label>
+            <select id="searchCheckInTime" class="select"></select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="searchCheckOut">Check-out Date</label>
+            <input id="searchCheckOut" type="date" class="input" required />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="searchCheckOutTime">Check-out Timing</label>
+            <select id="searchCheckOutTime" class="select"></select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="searchAdults">Adults</label>
+            <select id="searchAdults" class="select">
+              <option value="1">1 Adult</option>
+              <option value="2" selected>2 Adults</option>
+              <option value="3">3 Adults</option>
+              <option value="4">4 Adults</option>
+              <option value="5">5 Adults</option>
+              <option value="6">6 Adults</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="searchChildren">Children</label>
+            <select id="searchChildren" class="select">
+              <option value="0" selected>0 Children</option>
+              <option value="1">1 Child</option>
+              <option value="2">2 Children</option>
+              <option value="3">3 Children</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg btn-search">
+            Check Available Rooms
+          </button>
+          <div id="searchSummaryPill" class="search-summary-pill"></div>
+        </form>
+      </div>
+
+      <!-- Rooms & Suites Section -->
+      <section id="rooms" class="section">
+        <div class="container">
+          <div class="section-head">
+            <div class="eyebrow">Stay in Comfort</div>
+            <h2 class="section-title">Curated Rooms &amp; Luxury Suites</h2>
+            <p class="section-subtitle">
+              Choose your stay dates above, explore room photos, and reserve instantly for
+              <strong>₹0 online</strong> — pay nothing now, pay directly at the hotel on check-in.
+            </p>
+          </div>
+
+          <div class="filter-row">
+            <div id="roomFilterChips" class="chip-group"></div>
+            <label class="switch">
+              <input id="onlyAvailableToggle" type="checkbox" />
+              <span>Show Available Only</span>
+            </label>
+          </div>
+
+          <div id="roomsGrid" class="rooms-grid"></div>
+        </div>
+      </section>
+
+      <!-- In-Room Dining / Food Area -->
+      <section id="dining" class="section section-alt">
+        <div class="container">
+          <div class="section-head">
+            <div class="eyebrow">In-Room Dining &amp; Cafe</div>
+            <h2 class="section-title">Order Delicious Food Right to Your Room</h2>
+            <p class="section-subtitle">
+              From sunlit breakfast trays to royal saffron biryani, order fresh dishes from our kitchen and have them served straight to your balcony or bedside.
+            </p>
+          </div>
+
+          <div class="food-banner">
+            <div>
+              <h3>Hungry? Room Service is Open!</h3>
+              <p id="roomServiceMeta"></p>
+            </div>
+            <div class="flex-gap">
+              <button id="bannerOpenCartBtn" type="button" class="btn btn-accent">
+                View Food Order (<span id="bannerCartCount">0</span>)
+              </button>
+            </div>
+          </div>
+
+          <div class="filter-row">
+            <div id="foodFilterChips" class="chip-group"></div>
+            <div class="flex-gap">
+              <button id="vegOnlyBtn" type="button" class="chip veg-chip">● Veg Only</button>
+              <input
+                id="foodSearchInput"
+                type="search"
+                class="input"
+                placeholder="Search dishes..."
+                style="width: 210px; padding: 0.48rem 0.9rem; border-radius: 999px;"
+              />
+            </div>
+          </div>
+
+          <div id="foodGrid" class="food-grid"></div>
+        </div>
+      </section>
+
+      <!-- Amenities & Resort Experience -->
+      <section id="amenities" class="section section-dark">
+        <div class="container">
+          <div class="section-head">
+            <div class="eyebrow">Resort Facilities</div>
+            <h2 class="section-title">Everything Tourists Need for a Relaxing Stay</h2>
+            <p class="section-subtitle">
+              Thoughtful hospitality, sparkling cleanliness, and local travel help all under one roof.
+            </p>
+          </div>
+          <div id="amenitiesGrid" class="amenities-grid"></div>
+        </div>
+      </section>
+
+      <!-- About & Online Booking Payment Info -->
+      <section id="about" class="section">
+        <div class="container about-grid">
+          <div class="about-img-wrap">
+            <img id="aboutImg" src="images/lobby-courtyard.jpg" alt="Hotel lobby courtyard lounge" />
+            <div id="aboutStatsBar" class="about-floating-card"></div>
+          </div>
+          <div class="about-text">
+            <div id="aboutEyebrow" class="eyebrow">Why Tourists Love Us</div>
+            <h2 id="aboutTitle"></h2>
+            <p id="aboutDescription"></p>
+
+            <div class="payment-highlight-box">
+              <div class="pay-icon-box">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+              </div>
+              <div>
+                <div class="fw-700" style="color: var(--primary-dark);">
+                  Book Free — Zero Advance Payment
+                </div>
+                <div id="paymentPolicySummary" class="text-sm text-muted"></div>
+              </div>
+            </div>
+
+            <div class="flex-gap">
+              <a href="#rooms" class="btn btn-primary btn-lg">Book Your Stay</a>
+              <button id="aboutWhatsappBtn" type="button" class="btn btn-whatsapp btn-lg">
+                Chat on WhatsApp
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Guest Reviews -->
+      <section id="reviews" class="section section-alt">
+        <div class="container">
+          <div class="section-head">
+            <div class="eyebrow">Guest Stories</div>
+            <h2 class="section-title">Loved by Families, Couples &amp; Explorers</h2>
+            <p class="section-subtitle">
+              Real memories from tourists who stayed, dined, and relaxed with us.
+            </p>
+          </div>
+          <div id="reviewsGrid" class="reviews-grid"></div>
+
+          <!-- Google Maps Review QR Card -->
+          <div id="googleReviewQrCard" class="review-qr-card"></div>
+        </div>
+      </section>
+
+      <!-- Contact & Map -->
+      <section id="contact" class="section">
+        <div class="container">
+          <div class="section-head">
+            <div class="eyebrow">Plan Your Visit</div>
+            <h2 class="section-title">Reach Our Front Desk Directly</h2>
+            <p class="section-subtitle">
+              Instant room booking assistance, payment verification, and local sightseeing support.
+            </p>
+          </div>
+
+          <div class="contact-grid">
+            <div class="contact-card">
+              <div id="contactDetailsList"></div>
+              <div class="flex-gap mt-3">
+                <a id="contactCallBtn" href="tel:+919552684071" class="btn btn-primary">Call Hotel</a>
+                <button id="contactWhatsappBtn" type="button" class="btn btn-whatsapp">WhatsApp Us</button>
+              </div>
+            </div>
+            <div class="map-box">
+              <iframe
+                id="mapIframe"
+                title="Hotel Location Map"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="brand" style="margin-bottom: 0.9rem;">
+              <div id="footerBrandMark" class="brand-mark" style="background: var(--accent); color: #fff;">H</div>
+              <div>
+                <div id="footerBrandName" class="brand-name" style="color: #fff;">Hotel President Pride</div>
+                <div id="footerBrandSub" class="brand-sub" style="color: #FFD18C;">Hotel &amp; Suites</div>
+              </div>
+            </div>
+            <p id="footerTagline" class="text-sm" style="max-width: 320px; opacity: 0.86;"></p>
+            <p id="footerCancelPolicy" class="text-xs" style="max-width: 340px; opacity: 0.7; margin-top: 0.8rem;"></p>
+          </div>
+          <div>
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="#rooms">Rooms &amp; Suites</a></li>
+              <li><a href="#dining">In-Room Food Menu</a></li>
+              <li><a href="#amenities">Resort Amenities</a></li>
+              <li><a href="#reviews">Guest Reviews</a></li>
+              <li><a href="#contact">Location &amp; Contact</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Direct Booking</h4>
+            <ul id="footerBookingInfo"></ul>
+          </div>
+          <div>
+            <h4>Guest Support</h4>
+            <ul>
+              <li><a id="footerWaLink" href="#contact">WhatsApp Desk</a></li>
+              <li><button type="button" id="openMyBookingBtn" style="background:none;border:0;color:#FFE4B5;padding:0;cursor:pointer;font-size:0.9rem;font-weight:600;">View / Cancel Booking</button></li>
+              <li><span class="text-xs" style="opacity: 0.78;">Instant booking confirmation &amp; local sightseeing assistance for all guests.</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <div id="footerCopyright"></div>
+          <div id="footerPaymentNote"></div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Floating Food Cart Bar -->
+    <div id="floatingCartBar" class="floating-cart-bar hidden">
+      <div>
+        <strong id="floatCartCount">0 items</strong>
+        <span style="opacity: 0.75; margin: 0 0.45rem;">·</span>
+        <strong id="floatCartTotal" style="color: #FFD18C;">₹0</strong>
+      </div>
+      <button id="floatOpenCartBtn" type="button" class="btn btn-accent btn-sm">
+        Order to Room →
+      </button>
+    </div>
+
+    <!-- Floating WhatsApp Quick Button -->
+    <button id="fabWhatsapp" type="button" class="fab-whatsapp" title="Chat on WhatsApp" aria-label="Chat with hotel on WhatsApp">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.12c-.24.68-1.42 1.31-1.95 1.39-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.66-.61-2.92-1.26-4.82-4.21-4.96-4.4-.15-.2-1.19-1.58-1.19-3.02 0-1.44.75-2.14 1.02-2.43.27-.29.59-.36.79-.36.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.58.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.26 1.64 2.04 1.12 1 2.07 1.31 2.36 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/></svg>
+    </button>
+
+    <!-- Room Detail Gallery Modal -->
+    <div id="roomDetailModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal">
+        <div class="modal-header">
+          <h3 id="detailRoomTitle">Room Details</h3>
+          <button type="button" class="modal-close" data-close="roomDetailModal" aria-label="Close">×</button>
+        </div>
+        <div id="detailRoomBody" class="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Online Booking Modal -->
+    <div id="bookingModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal">
+        <div class="modal-header">
+          <h3 id="bookingModalTitle">Reserve Your Stay</h3>
+          <button type="button" class="modal-close" data-close="bookingModal" aria-label="Close">×</button>
+        </div>
+        <div id="bookingModalBody" class="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Food Order Slide-over Cart Drawer -->
+    <div id="cartDrawer" class="drawer-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="drawer">
+        <div class="modal-header">
+          <h3>In-Room Food Order</h3>
+          <button type="button" class="modal-close" data-close="cartDrawer" aria-label="Close">×</button>
+        </div>
+        <div id="cartDrawerBody" class="drawer-body"></div>
+        <div id="cartDrawerFooter" class="drawer-footer"></div>
+      </div>
+    </div>
+
+    <!-- Food Order Confirmation Modal -->
+    <div id="foodConfirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal modal-sm">
+        <div class="modal-header">
+          <h3>Food Order Sent!</h3>
+          <button type="button" class="modal-close" data-close="foodConfirmModal" aria-label="Close">×</button>
+        </div>
+        <div id="foodConfirmBody" class="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- My Booking / Cancel Lookup Modal -->
+    <div id="myBookingModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal modal-sm">
+        <div class="modal-header">
+          <h3>View or Cancel Booking</h3>
+          <button type="button" class="modal-close" data-close="myBookingModal" aria-label="Close">×</button>
+        </div>
+        <div id="myBookingBody" class="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Owner Login Modal -->
+    <div id="ownerLoginModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal modal-sm">
+        <div class="modal-header">
+          <h3>Hotel Owner Login</h3>
+          <button type="button" class="modal-close" data-close="ownerLoginModal" aria-label="Close">×</button>
+        </div>
+        <form id="ownerLoginForm" class="modal-body">
+          <p class="text-sm text-muted" style="margin-top: 0;">
+            Authorized hotel management access only. Enter your private PIN to continue.
+          </p>
+          <div class="field-group mb-2">
+            <label class="field-label" for="ownerPinInput">Owner PIN</label>
+            <input
+              id="ownerPinInput"
+              type="password"
+              inputmode="numeric"
+              class="input"
+              placeholder="Enter private PIN"
+              autocomplete="off"
+              required
+            />
+          </div>
+          <div id="ownerLoginError" class="alert-box alert-danger hidden"></div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">
+            Unlock Owner Dashboard
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Full Owner Admin Portal Modal -->
+    <div id="ownerAdminModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal modal-wide admin-modal">
+        <div class="modal-header">
+          <div>
+            <h3 style="margin: 0;">Owner Control Panel</h3>
+            <div class="text-xs text-muted">Changes save instantly and reflect live on your website.</div>
+          </div>
+          <div class="flex-gap">
+            <button id="adminLogoutBtn" type="button" class="btn btn-outline btn-sm">Lock Panel</button>
+            <button type="button" class="modal-close" data-close="ownerAdminModal" aria-label="Close">×</button>
+          </div>
+        </div>
+        <div class="admin-shell">
+          <aside id="adminSidebar" class="admin-sidebar"></aside>
+          <div id="adminMain" class="admin-main"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sub-Modal for Adding/Editing Room or Food Item -->
+    <div id="editorSubModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" style="z-index: 120;">
+      <div class="modal">
+        <div class="modal-header">
+          <h3 id="editorSubTitle">Edit Item</h3>
+          <button type="button" class="modal-close" data-close="editorSubModal" aria-label="Close">×</button>
+        </div>
+        <div id="editorSubBody" class="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+    <!-- Hidden Netlify Form for 100% Reliable Silent Booking, Cancellation & Food Order Alerts -->
+    <form name="hotel-bookings" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="text" name="bot-field" />
+      <input type="text" name="event_type" />
+      <input type="text" name="booking_id" />
+      <input type="text" name="status" />
+      <input type="text" name="guest_name" />
+      <input type="text" name="guest_phone" />
+      <input type="text" name="guest_email" />
+      <input type="text" name="room_name" />
+      <input type="text" name="check_in_date" />
+      <input type="text" name="check_in_time" />
+      <input type="text" name="check_out_date" />
+      <input type="text" name="check_out_time" />
+      <input type="text" name="nights" />
+      <input type="text" name="guests" />
+      <input type="text" name="room_rent" />
+      <input type="text" name="gst_tax" />
+      <input type="text" name="total_bill" />
+      <input type="text" name="payment_plan" />
+      <input type="text" name="paid_online" />
+      <input type="text" name="payable_at_hotel" />
+      <input type="text" name="special_requests" />
+      <textarea name="summary"></textarea>
+    </form>
+
+    <script src="js/qr.js"></script>
+    <script src="js/default-data.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/admin.js"></script>
+  </body>
+</html>
